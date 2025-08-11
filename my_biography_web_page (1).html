@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My biography</title>
+  <style>
+    :root{--bg:#f7f9fc;--card:#fff;--accent:#1f6feb;--muted:#555}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    .wrap{max-width:900px;margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;gap:18px}
+    .avatar{width:96px;height:96px;border-radius:14px;overflow:hidden;flex:0 0 96px;box-shadow:0 6px 18px rgba(20,30,60,0.08)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    .card{background:var(--card);padding:20px;border-radius:12px;margin-top:18px;box-shadow:0 6px 20px rgba(20,30,60,0.06)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    img.responsive{width:100%;height:220px;object-fit:cover;border-radius:8px}
+    footer{margin-top:18px;color:var(--muted);font-size:14px}
+    .download{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none}
+    @media (max-width:700px){.grid{grid-template-columns:1fr}.avatar{width:72px;height:72px;flex:0 0 72px}.responsive{height:160px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar"><img src="WhatsApp Image 2025-08-11 at 20.08.53.jpeg" alt="Portrait of Mitthun"></div>
+      <div>
+        <h1>My biography</h1>
+        <p class="lead">By: <strong>Mitthun Ragavu</strong> — A cheerful and curious 5th grader with big dreams.</p>
+      </div>
+    </header>
+
+    <article class="card">
+      <p>Hello! My name is Mitthun Ragavu and I am a 5th grader who loves exploring new things every day. I live with my loving family, and school is one of my favorite places because I get to learn exciting subjects and spend time with my friends.</p>
+
+      <p>Some of my favorite hobbies include playing cricket, reading adventurous books, and building small Lego creations. I also enjoy drawing and painting during my free time, especially creating colorful pictures of animals and nature scenes. When I’m not indoors, you’ll find me cycling around my neighborhood or playing outdoor games with friends.</p>
+
+      <p>One of my proudest achievements was winning first place in my school’s science fair with a simple but fun project about volcano eruptions. I’ve also participated in several drawing competitions and received certificates for my creativity. Every achievement motivates me to keep learning and trying new things.</p>
+
+      <div class="grid">
+        <img class="responsive" src="WhatsApp Image 2025-08-11 at 20.08.53 (1).jpeg" alt="Mitthun playing cricket">
+        <img class="responsive" src="WhatsApp Image 2025-08-11 at 20.08.53.jpeg" alt="Mitthun portrait">
+      </div>
+
+      <footer>
+        <small>Tip: these are real photos of Mitthun to make the biography more personal.</small>
+        <br>
+        <a id="downloadBtn" class="download" href="#">Download HTML</a>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    document.getElementById('downloadBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      const doctype = '<!doctype html>\n';
+      const html = doctype + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'my-biography.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
